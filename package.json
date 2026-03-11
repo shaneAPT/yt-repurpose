@@ -1,0 +1,20 @@
+{
+  "name": "yt-repurpose-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/core",
+    "packages/mcp",
+    "packages/cli"
+  ],
+  "scripts": {
+    "build": "npm run build -w packages/core && npm run build -w packages/mcp && npm run build -w packages/cli",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p packages/core/tsconfig.json && tsc --noEmit -p packages/mcp/tsconfig.json && tsc --noEmit -p packages/cli/tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

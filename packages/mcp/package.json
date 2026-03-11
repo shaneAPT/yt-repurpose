@@ -1,0 +1,20 @@
+{
+  "name": "yt-repurpose-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for YouTube transcript extraction and content repurposing",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "yt-repurpose-mcp": "dist/index.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.0",
+    "yt-repurpose-core": "*",
+    "zod": "^3.24.0"
+  },
+  "license": "MIT"
+}
