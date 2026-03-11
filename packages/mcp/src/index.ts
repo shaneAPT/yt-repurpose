@@ -19,9 +19,11 @@ server.tool(
   'get_youtube_transcript',
   'Extract the transcript/captions from a YouTube video. Returns the video title and full transcript text. The LLM can then naturally repurpose the content.',
   {
-    url: z.string().describe('YouTube video URL (youtube.com or youtu.be)'),
+    url: z.string().max(2048).describe('YouTube video URL (youtube.com or youtu.be)'),
     google_api_key: z
       .string()
+      .max(256)
+      .trim()
       .optional()
       .describe('Google API key (overrides GOOGLE_API_KEY env var)'),
   },
@@ -53,7 +55,7 @@ server.tool(
   'repurpose_transcript',
   'Repurpose a YouTube video transcript into platform-specific social media posts using an LLM. Requires an Anthropic or OpenAI API key.',
   {
-    url: z.string().describe('YouTube video URL (youtube.com or youtu.be)'),
+    url: z.string().max(2048).describe('YouTube video URL (youtube.com or youtu.be)'),
     platforms: z
       .array(z.enum(['twitter', 'tiktok', 'linkedin', 'instagram', 'blog']))
       .default(['twitter', 'linkedin'])
@@ -62,8 +64,8 @@ server.tool(
       .enum(['anthropic', 'openai'])
       .default('anthropic')
       .describe('LLM provider to use'),
-    google_api_key: z.string().optional().describe('Google API key (overrides env var)'),
-    llm_api_key: z.string().optional().describe('LLM API key (overrides env var)'),
+    google_api_key: z.string().max(256).trim().optional().describe('Google API key (overrides env var)'),
+    llm_api_key: z.string().max(256).trim().optional().describe('LLM API key (overrides env var)'),
   },
   async ({ url, platforms, provider, google_api_key, llm_api_key }) => {
     const googleKey = google_api_key ?? GOOGLE_API_KEY;

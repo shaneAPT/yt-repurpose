@@ -1,5 +1,5 @@
-export { getTranscript, parseVideoId } from './transcript.js';
-export { repurpose } from './repurpose.js';
+export { getTranscript, parseVideoId, sanitizeError } from './transcript.js';
+export { repurpose, parseLLMResponse, buildUserPrompt } from './repurpose.js';
 export { fetchTip } from './tip.js';
 export type {
   TranscriptSegment,
